@@ -10,14 +10,14 @@
   <style>
 
     :root {
-      --dark:      #231812;
-      --dark-card: #2E1F16;
-      --dark-line: rgba(255,255,255,.1);
+      --dark:      #130F08;
+      --dark-card: #1E1810;
+      --dark-line: rgba(255,255,255,.08);
       --berry:     #4D0A1C;
-      --copper:    #C4847A;
-      --copper-lt: #E0B4AE;
+      --copper:    #C49438;
+      --copper-lt: #E0B85A;
       --rosegold:  #C4847A;
-      --gold-shine: linear-gradient(105deg, #8B5A56 0%, #C4847A 30%, #F0C8C4 50%, #C4847A 70%, #8B5A56 100%);
+      --gold-shine: linear-gradient(105deg, #7A5C18 0%, #C49438 30%, #F0D070 50%, #C49438 70%, #7A5C18 100%);
       --cream:     #F5EDE4;
       --muted:     rgba(245,237,228,.5);
     }
@@ -50,7 +50,7 @@
 
     .hero-img {
       position: absolute; inset: 0;
-      background: url('images/5.png') center 25% / cover no-repeat;
+      background: url('images/header.jpg') center 25% / cover no-repeat;
     }
 
     .hero-overlay {
@@ -91,20 +91,55 @@
       opacity: .85;
     }
 
-    .hero-title {
-      font-family: 'Dancing Script', cursive;
-      font-size: clamp(4rem, 11vw, 9rem);
-      font-weight: 700;
-      color: var(--cream);
-      line-height: 1;
-      text-shadow: 0 2px 32px rgba(0,0,0,.4);
-      margin-bottom: 4px;
+    .hero-title-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 20px;
     }
 
-    .hero-swoosh {
+    .hero-title-top {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(3.2rem, 10vw, 8rem);
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #F5EDE4;
+      line-height: 1;
+      text-shadow:
+        0 0 18px rgba(255,220,160,.85),
+        0 0 48px rgba(255,180,80,.5),
+        0 0 90px rgba(220,140,40,.3),
+        0 2px 24px rgba(0,0,0,.5);
+    }
+
+    .hero-title-sep {
+      display: flex;
+      align-items: center;
+      gap: 10px;
       width: clamp(180px, 42%, 340px);
-      margin-bottom: 20px;
-      opacity: .9;
+      margin: 10px 0 8px;
+    }
+    .hero-title-sep::before,
+    .hero-title-sep::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #C49438, transparent);
+    }
+    .hero-title-ornament {
+      font-size: .9rem;
+      color: #C49438;
+      flex-shrink: 0;
+    }
+
+    .hero-title-script {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      font-weight: 700;
+      color: #E0C898;
+      line-height: 1;
+      text-shadow: 0 2px 24px rgba(0,0,0,.35);
     }
 
     .hero-sub {
@@ -265,7 +300,7 @@
       font-weight: 600;
       letter-spacing: .24em;
       text-transform: uppercase;
-      background: linear-gradient(105deg, #8B5A56, #C4847A, #F0C8C4, #C4847A, #8B5A56);
+      background: linear-gradient(105deg, #7A5C18, #C49438, #F0D888, #C49438, #7A5C18);
       background-size: 200% 100%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -285,7 +320,7 @@
 
     /* Kalender-Monat shimmer */
     .cal-month {
-      background: linear-gradient(105deg, #8B5A56, #C4847A, #F0C8C4, #C4847A, #8B5A56);
+      background: linear-gradient(105deg, #7A5C18, #C49438, #F0D888, #C49438, #7A5C18);
       background-size: 200% 100%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -297,7 +332,7 @@
 
     /* Termin-Badge Shimmer */
     .t-cal {
-      background: linear-gradient(135deg, #5C0E22 0%, #8B1A30 50%, #5C0E22 100%);
+      background: linear-gradient(135deg, #7A5C18 0%, #C49438 50%, #7A5C18 100%);
       background-size: 200% 100%;
       animation: shimmer 4s linear infinite;
     }
@@ -468,9 +503,9 @@
       padding: 13px 24px;
       background: transparent; color: var(--cream);
       font-size: .88rem; font-weight: 600;
-      border-radius: 8px;
+      border-radius: 4px;
       border: 1px solid var(--dark-line);
-      transition: border-color .2s;
+      transition: border-color .2s, color .2s;
     }
     .btn-tel:hover { border-color: var(--copper); color: var(--copper); }
 
@@ -490,7 +525,7 @@
     }
     footer span, footer a {
       font-size: .75rem;
-      color: rgba(245,237,228,.3);
+      color: rgba(245,237,228,.35);
     }
     footer a:hover { color: var(--copper); }
     .footer-links { display: flex; gap: 20px; }
@@ -523,11 +558,10 @@
   <div class="hero-glow"></div>
   <div class="hero-body">
     <span class="hero-eyebrow">Mit Theresa Ross</span>
-    <h1 class="hero-title">FrauenTanzen</h1>
-    <svg class="hero-swoosh" viewBox="0 0 340 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M6 13 C70 3, 160 1, 200 9 C240 17, 300 5, 334 3" stroke="#C4847A" stroke-width="2" stroke-linecap="round"/>
-      <path d="M24 13 C80 5, 170 4, 210 11" stroke="#E0B4AE" stroke-width="1" stroke-linecap="round" opacity=".45"/>
-    </svg>
+    <div class="hero-title-wrap">
+      <span class="hero-title-top">FRAUEN</span>
+      <span class="hero-title-script">Tanzen</span>
+    </div>
     <p class="hero-sub">Zurück zu dir. Zurück in den Körper.</p>
     <p class="hero-tags">Freude an Bewegung &nbsp;·&nbsp; Selbstbewusstsein &nbsp;·&nbsp; Weiblicher Ausdruck</p>
     <a href="#anmeldung" class="btn-rosegold">Jetzt anmelden</a>
@@ -593,7 +627,7 @@
 
 <!-- ══ WIESENBILD ══ -->
 <div class="photo-strip">
-  <img src="images/3.png" alt="FrauenTanzen – Wärme und Leichtigkeit">
+  <img src="images/5.png" alt="FrauenTanzen – Wärme und Leichtigkeit">
   <div class="photo-strip-overlay"></div>
   <div class="photo-strip-quote">
     <p>Raus aus dem Alltag. Rein in die Bewegung.</p>
